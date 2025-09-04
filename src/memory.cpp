@@ -15,12 +15,12 @@ void memory_holder::merge(memory_holder& rhs) {
 
 node& memory::create_node() {
   shared_node pNode(new node);
-  m_nodes.insert(pNode);
+  m_nodes.emplace_back(pNode);
   return *pNode;
 }
 
-void memory::merge(const memory& rhs) {
-  m_nodes.insert(rhs.m_nodes.begin(), rhs.m_nodes.end());
+void memory::merge(memory& rhs) {
+  m_nodes.splice(m_nodes.end(), rhs.m_nodes);
 }
 }  // namespace detail
 }  // namespace YAML

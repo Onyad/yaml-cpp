@@ -7,7 +7,7 @@
 #pragma once
 #endif
 
-#include <set>
+#include <list>
 
 #include "yaml-cpp/dll.h"
 #include "yaml-cpp/node/ptr.h"
@@ -24,10 +24,10 @@ class YAML_CPP_API memory {
  public:
   memory() : m_nodes{} {}
   node& create_node();
-  void merge(const memory& rhs);
+  void merge(memory& rhs);
 
  private:
-  using Nodes = std::set<shared_node>;
+  using Nodes = std::list<shared_node>;
   Nodes m_nodes;
 };
 
